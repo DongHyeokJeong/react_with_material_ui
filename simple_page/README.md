@@ -66,3 +66,17 @@ This section has moved here: https://facebook.github.io/create-react-app/docs/de
 ### `npm run build` fails to minify
 
 This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+
+## Security dependency update
+
+Use Node.js 24 LTS and npm 9 or newer. Install with `npm ci`, then run
+`npm run build` or `npm start`.
+
+The development toolchain uses `react-scripts` 5.0.1 so its proxy integration
+supports `http-proxy-middleware` 2.x. The npm override pins that package to
+2.0.12 to address CVE-2026-140102. Keep this pin until the upstream dependency
+range guarantees a patched release.
+
+Run `npm run test:proxy-security` to check HTTP proxying, WebSocket echo, and
+process survival after rejected-path Upgrade requests followed by TCP resets.
+The test uses temporary servers on the loopback interface only.
